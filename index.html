@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics Aptitude Tricks - Indian Competitive Exams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Header Animations */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 10px;
+            position: relative;
+            animation: slideDown 0.8s ease-out, glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(255,255,255,0.3), 
+                             0 0 10px rgba(255,255,255,0.2);
+            }
+            to {
+                text-shadow: 0 0 10px rgba(255,255,255,0.5), 
+                             0 0 20px rgba(255,255,255,0.3),
+                             0 0 30px rgba(255,255,255,0.2);
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            opacity: 0.9;
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+        }
+
+        .search-box {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #searchInput:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.2);
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            white-space: nowrap;
+            animation: bounceIn 0.6s ease-out backwards;
+        }
+
+        .tab:nth-child(1) { animation-delay: 0.1s; }
+        .tab:nth-child(2) { animation-delay: 0.15s; }
+        .tab:nth-child(3) { animation-delay: 0.2s; }
+        .tab:nth-child(4) { animation-delay: 0.25s; }
+        .tab:nth-child(5) { animation-delay: 0.3s; }
+        .tab:nth-child(6) { animation-delay: 0.35s; }
+        .tab:nth-child(7) { animation-delay: 0.4s; }
+        .tab:nth-child(8) { animation-delay: 0.45s; }
+        .tab:nth-child(9) { animation-delay: 0.5s; }
+        .tab:nth-child(10) { animation-delay: 0.55s; }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(-20px);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .tab:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            animation: wiggle 0.5s ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateY(-2px) rotate(0deg); }
+            25% { transform: translateY(-2px) rotate(-2deg); }
+            75% { transform: translateY(-2px) rotate(2deg); }
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            animation: activeTab 0.4s ease-out;
+        }
+
+        @keyframes activeTab {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .content {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .trick-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.5s ease-out backwards;
+        }
+
+        .trick-card:nth-child(odd) {
+            animation: slideInLeft 0.5s ease-out backwards;
+        }
+
+        .trick-card:nth-child(even) {
+            animation: slideInRight 0.5s ease-out backwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .trick-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .trick-title {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: titlePop 0.6s ease-out;
+        }
+
+        @keyframes titlePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .trick-card:hover .trick-title {
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { color: #667eea; }
+            25% { color: #764ba2; }
+            50% { color: #e9446a; }
+            75% { color: #764ba2; }
+            100% { color: #667eea; }
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            display: inline-block;
+            animation: rotate 2s ease-in-out infinite;
+        }
+
+        .trick-card:hover .emoji {
+            animation: spin 0.6s ease-in-out, bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg) scale(1); }
+            to { transform: rotate(360deg) scale(1.2); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .trick-content {
+            line-height: 1.6;
+            color: #555;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .example {
+            background: #f0f4ff;
+            padding: 10px;
+            border-left: 4px solid #667eea;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .formula {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+            text-align: center;
+            color: #856404;
+            animation: highlight 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes highlight {
+            from {
+                box-shadow: 0 0 5px rgba(255, 193, 7, 0.3);
+            }
+            to {
+                box-shadow: 0 0 15px rgba(255, 193, 7, 0.6), 
+                            0 0 25px rgba(255, 193, 7, 0.3);
+            }
+        }
+
+        .category-header {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: #764ba2;
+            margin: 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+            animation: headerSlide 0.8s ease-out;
+        }
+
+        @keyframes headerSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .category-header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            animation: expandLine 1s ease-out forwards;
+        }
+
+        @keyframes expandLine {
+            to { width: 100%; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Scroll indicator animation */
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                justify-content: flex-start;
+            }
+            
+            .trick-card {
+                padding: 15px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
+            animation: scrollGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes scrollGlow {
+            from { background: #667eea; }
+            to { background: #764ba2; }
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        /* Typewriter effect for subtitle */
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Particle effect on header */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Mathematics Aptitude Tricks & Tips</h1>
+            <p class="subtitle">For Indian Competitive Exams (SSC, Banking, Railway, CAT, UPSC & More)</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search for tricks, formulas, or topics...">
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-category="all">📋 All</div>
+            <div class="tab" data-category="multiplication">✖️ Multiplication</div>
+            <div class="tab" data-category="squares">🔲 Squares & Cubes</div>
+            <div class="tab" data-category="percentage">📊 Percentage</div>
+            <div class="tab" data-category="time-work">⏰ Time & Work</div>
+            <div class="tab" data-category="speed">🚀 Speed & Distance</div>
+            <div class="tab" data-category="profit">💰 Profit & Loss</div>
+            <div class="tab" data-category="interest">🏦 Interest</div>
+            <div class="tab" data-category="number">🔢 Number System</div>
+            <div class="tab" data-category="algebra">📐 Algebra</div>
+        </div>
+
+        <div class="content" id="content">
+            <!-- Multiplication Tricks -->
+            <div class="trick-card" data-category="multiplication">
+                <div class="trick-title">
+                    <span class="emoji">✖️</span>
+                    <span>Multiply by 11 (Two-digit numbers)</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Rule:</strong> Add the two digits and place the sum in the middle.</p>
+                    <div class="example">
+                        <strong>Example:</strong> 23 × 11<br>
+                        Step 1: 2 _ 3<br>
+                        Step 2: 2 + 3 = 5<br>
+                        Step 3: 2 5 3<br>
+                        <strong>Answer: 253</strong>
+                    </div>
+                    <p style="margin-top: 10px;"><em>If sum > 9, carry over to the left digit.</em></p>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="multiplication">
+                <div class="trick-title">
+                    <span class="emoji">✖️</span>
+                    <span>Multiply by 5</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Rule:</strong> Divide the number by 2 and multiply by 10 (or add a zero and divide by 2).</p>
+                    <div class="example">
+                        <strong>Example:</strong> 64 × 5<br>
+                        64 ÷ 2 = 32<br>
+                        32 × 10 = 320<br>
+                        <strong>Answer: 320</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="multiplication">
+                <div class="trick-title">
+                    <span class="emoji">✖️</span>
+                    <span>Multiply Numbers Close to 100</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Rule:</strong> For numbers like 97 × 96</p>
+                    <div class="example">
+                        97 × 96<br>
+                        Step 1: 97 - 3, 96 - 4 (distance from 100)<br>
+                        Step 2: 97 - 4 = 93 (or 96 - 3 = 93)<br>
+                        Step 3: 3 × 4 = 12<br>
+                        <strong>Answer: 9312</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Squares & Cubes -->
+            <div class="trick-card" data-category="squares">
+                <div class="trick-title">
+                    <span class="emoji">🔲</span>
+                    <span>Square of Numbers Ending in 5</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Rule:</strong> Multiply first digit by (first digit + 1), then append 25.</p>
+                    <div class="example">
+                        <strong>Example:</strong> 45²<br>
+                        Step 1: 4 × 5 = 20<br>
+                        Step 2: Append 25<br>
+                        <strong>Answer: 2025</strong><br><br>
+                        <strong>Example:</strong> 75²<br>
+                        7 × 8 = 56, append 25<br>
+                        <strong>Answer: 5625</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="squares">
+                <div class="trick-title">
+                    <span class="emoji">🔲</span>
+                    <span>Square Numbers Near 50</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Rule:</strong> 25 ± difference, then square the difference and append.</p>
+                    <div class="example">
+                        <strong>Example:</strong> 48²<br>
+                        Difference from 50 = 2<br>
+                        25 - 2 = 23<br>
+                        2² = 04<br>
+                        <strong>Answer: 2304</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="squares">
+                <div class="trick-title">
+                    <span class="emoji">📐</span>
+                    <span>Shortcut for (a + b)² and (a - b)²</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        (a + b)² = a² + 2ab + b²<br>
+                        (a - b)² = a² - 2ab + b²
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> 103²<br>
+                        = (100 + 3)²<br>
+                        = 100² + 2(100)(3) + 3²<br>
+                        = 10000 + 600 + 9<br>
+                        <strong>Answer: 10609</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Percentage -->
+            <div class="trick-card" data-category="percentage">
+                <div class="trick-title">
+                    <span class="emoji">📊</span>
+                    <span>Quick Percentage Calculations</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Useful Conversions:</strong></p>
+                    <div class="formula">
+                        10% = Divide by 10<br>
+                        20% = Divide by 5<br>
+                        25% = Divide by 4<br>
+                        50% = Divide by 2<br>
+                        75% = 3/4 of number
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> 15% of 80<br>
+                        10% of 80 = 8<br>
+                        5% of 80 = 4<br>
+                        15% = 8 + 4 = <strong>12</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="percentage">
+                <div class="trick-title">
+                    <span class="emoji">📊</span>
+                    <span>Percentage Increase/Decrease</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        Percentage Change = [(New - Old) / Old] × 100
+                    </div>
+                    <p><strong>Quick Trick:</strong> If price increases by X% and then decreases by X%, net change is:</p>
+                    <div class="formula">
+                        Net Loss = X²/100 %
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Price increases 10%, then decreases 10%<br>
+                        Net change = -(10²/100) = -1%<br>
+                        <strong>Result: 1% Loss</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time and Work -->
+            <div class="trick-card" data-category="time-work">
+                <div class="trick-title">
+                    <span class="emoji">⏰</span>
+                    <span>Basic Time and Work Formula</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        Work = Time × Efficiency<br>
+                        Total Work = LCM of individual times
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> A can do work in 6 days, B in 8 days. Together?<br>
+                        LCM(6,8) = 24 units of work<br>
+                        A's efficiency = 24/6 = 4 units/day<br>
+                        B's efficiency = 24/8 = 3 units/day<br>
+                        Together = 4 + 3 = 7 units/day<br>
+                        Time = 24/7 = <strong>3.43 days</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="time-work">
+                <div class="trick-title">
+                    <span class="emoji">⏰</span>
+                    <span>Man-Days Formula</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        M₁ × D₁ × W₂ = M₂ × D₂ × W₁
+                    </div>
+                    <p>Where M = Men, D = Days, W = Work</p>
+                    <div class="example">
+                        <strong>Example:</strong> 10 men complete work in 6 days. How many men for 3 days?<br>
+                        10 × 6 = M₂ × 3<br>
+                        M₂ = 60/3 = <strong>20 men</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speed and Distance -->
+            <div class="trick-card" data-category="speed">
+                <div class="trick-title">
+                    <span class="emoji">🚀</span>
+                    <span>Basic Speed Formula</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        Speed = Distance / Time<br>
+                        Distance = Speed × Time<br>
+                        Time = Distance / Speed
+                    </div>
+                    <p><strong>Unit Conversion:</strong></p>
+                    <div class="formula">
+                        km/hr to m/s: Multiply by 5/18<br>
+                        m/s to km/hr: Multiply by 18/5
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> 72 km/hr to m/s<br>
+                        72 × (5/18) = <strong>20 m/s</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="speed">
+                <div class="trick-title">
+                    <span class="emoji">🚂</span>
+                    <span>Trains and Relative Speed</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>Same Direction:</strong> Relative Speed = S₁ - S₂</p>
+                    <p><strong>Opposite Direction:</strong> Relative Speed = S₁ + S₂</p>
+                    <div class="example">
+                        <strong>Example:</strong> Two trains 100m and 150m long, speeds 40 km/hr and 60 km/hr, opposite direction<br>
+                        Relative speed = 40 + 60 = 100 km/hr = 27.78 m/s<br>
+                        Total distance = 100 + 150 = 250m<br>
+                        Time = 250/27.78 = <strong>9 seconds</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="speed">
+                <div class="trick-title">
+                    <span class="emoji">🏃</span>
+                    <span>Average Speed</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>For Equal Distances at Different Speeds:</strong></p>
+                    <div class="formula">
+                        Average Speed = (2 × S₁ × S₂) / (S₁ + S₂)
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> A car travels 100 km at 40 km/hr and returns at 60 km/hr<br>
+                        Avg Speed = (2 × 40 × 60) / (40 + 60)<br>
+                        = 4800 / 100 = <strong>48 km/hr</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profit and Loss -->
+            <div class="trick-card" data-category="profit">
+                <div class="trick-title">
+                    <span class="emoji">💰</span>
+                    <span>Basic Profit & Loss Formulas</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        Profit = SP - CP<br>
+                        Loss = CP - SP<br>
+                        Profit% = (Profit/CP) × 100<br>
+                        Loss% = (Loss/CP) × 100
+                    </div>
+                    <div class="example">
+                        <strong>Quick Trick:</strong> If CP = 100, then SP = 100 + Profit%<br>
+                        For 20% profit, SP = 120
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="profit">
+                <div class="trick-title">
+                    <span class="emoji">💸</span>
+                    <span>Successive Discounts</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>For two successive discounts a% and b%:</strong></p>
+                    <div class="formula">
+                        Single Equivalent Discount = a + b - (ab/100)
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> 20% and 10% successive discounts<br>
+                        = 20 + 10 - (20×10/100)<br>
+                        = 30 - 2 = <strong>28%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="profit">
+                <div class="trick-title">
+                    <span class="emoji">🏷️</span>
+                    <span>Marked Price and Discount</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        SP = MP × (100 - Discount%) / 100<br>
+                        MP = SP × 100 / (100 - Discount%)
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Article marked at ₹500, 15% discount<br>
+                        SP = 500 × (100-15)/100<br>
+                        = 500 × 0.85 = <strong>₹425</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interest -->
+            <div class="trick-card" data-category="interest">
+                <div class="trick-title">
+                    <span class="emoji">🏦</span>
+                    <span>Simple Interest (SI)</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        SI = (P × R × T) / 100<br>
+                        Amount = P + SI
+                    </div>
+                    <p>P = Principal, R = Rate%, T = Time (years)</p>
+                    <div class="example">
+                        <strong>Example:</strong> P = ₹10,000, R = 8%, T = 3 years<br>
+                        SI = (10000 × 8 × 3) / 100<br>
+                        = <strong>₹2,400</strong><br>
+                        Amount = 10000 + 2400 = <strong>₹12,400</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="interest">
+                <div class="trick-title">
+                    <span class="emoji">🏦</span>
+                    <span>Compound Interest (CI)</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        Amount = P(1 + R/100)ⁿ<br>
+                        CI = Amount - P
+                    </div>
+                    <p><strong>Quick Trick for 2 years:</strong></p>
+                    <div class="formula">
+                        CI - SI = P × (R/100)²
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Find P if CI - SI = ₹80, R = 10%, T = 2 years<br>
+                        80 = P × (10/100)²<br>
+                        80 = P × 0.01<br>
+                        P = <strong>₹8,000</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Number System -->
+            <div class="trick-card" data-category="number">
+                <div class="trick-title">
+                    <span class="emoji">🔢</span>
+                    <span>Divisibility Rules</span>
+                </div>
+                <div class="trick-content">
+                    <p><strong>2:</strong> Last digit is even</p>
+                    <p><strong>3:</strong> Sum of digits divisible by 3</p>
+                    <p><strong>4:</strong> Last two digits divisible by 4</p>
+                    <p><strong>5:</strong> Last digit is 0 or 5</p>
+                    <p><strong>6:</strong> Divisible by both 2 and 3</p>
+                    <p><strong>8:</strong> Last three digits divisible by 8</p>
+                    <p><strong>9:</strong> Sum of digits divisible by 9</p>
+                    <p><strong>11:</strong> Difference of sum of alternate digits is 0 or divisible by 11</p>
+                    <div class="example">
+                        <strong>Example for 11:</strong> 2728<br>
+                        (2+2) - (7+8) = 4 - 15 = -11<br>
+                        Divisible by 11 ✓
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="number">
+                <div class="trick-title">
+                    <span class="emoji">🔢</span>
+                    <span>Sum of First N Natural Numbers</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        Sum = n(n+1)/2<br>
+                        Sum of Squares = n(n+1)(2n+1)/6<br>
+                        Sum of Cubes = [n(n+1)/2]²
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Sum of 1 to 50<br>
+                        = 50 × 51 / 2<br>
+                        = <strong>1275</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="number">
+                <div class="trick-title">
+                    <span class="emoji">🔢</span>
+                    <span>HCF and LCM Quick Formulas</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        HCF × LCM = Product of two numbers<br>
+                        LCM(a,b) = (a × b) / HCF(a,b)
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> Find LCM of 12 and 18<br>
+                        HCF(12,18) = 6<br>
+                        LCM = (12 × 18) / 6<br>
+                        = <strong>36</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algebra -->
+            <div class="trick-card" data-category="algebra">
+                <div class="trick-title">
+                    <span class="emoji">📐</span>
+                    <span>Important Algebraic Identities</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        (a + b)² = a² + 2ab + b²<br>
+                        (a - b)² = a² - 2ab + b²<br>
+                        a² - b² = (a + b)(a - b)<br>
+                        (a + b)³ = a³ + 3a²b + 3ab² + b³<br>
+                        (a - b)³ = a³ - 3a²b + 3ab² - b³<br>
+                        a³ + b³ = (a + b)(a² - ab + b²)<br>
+                        a³ - b³ = (a - b)(a² + ab + b²)
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="algebra">
+                <div class="trick-title">
+                    <span class="emoji">📐</span>
+                    <span>Quadratic Equations</span>
+                </div>
+                <div class="trick-content">
+                    <p>For equation: ax² + bx + c = 0</p>
+                    <div class="formula">
+                        Sum of roots (α + β) = -b/a<br>
+                        Product of roots (α × β) = c/a<br>
+                        Roots = [-b ± √(b² - 4ac)] / 2a
+                    </div>
+                    <div class="example">
+                        <strong>Example:</strong> x² - 5x + 6 = 0<br>
+                        Sum of roots = 5<br>
+                        Product of roots = 6<br>
+                        Roots: 2 and 3
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="algebra">
+                <div class="trick-title">
+                    <span class="emoji">📐</span>
+                    <span>Arithmetic Progression (AP)</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        nth term: aₙ = a + (n-1)d<br>
+                        Sum of n terms: Sₙ = n/2[2a + (n-1)d]<br>
+                        Or: Sₙ = n/2(first term + last term)
+                    </div>
+                    <p>a = first term, d = common difference</p>
+                    <div class="example">
+                        <strong>Example:</strong> Sum of 2, 5, 8, ... 20 terms<br>
+                        a = 2, d = 3, n = 20<br>
+                        S₂₀ = 20/2[2(2) + 19(3)]<br>
+                        = 10[4 + 57] = <strong>610</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trick-card" data-category="algebra">
+                <div class="trick-title">
+                    <span class="emoji">📐</span>
+                    <span>Geometric Progression (GP)</span>
+                </div>
+                <div class="trick-content">
+                    <div class="formula">
+                        nth term: aₙ = arⁿ⁻¹<br>
+                        Sum of n terms: Sₙ = a(rⁿ - 1)/(r - 1) for r > 1<br>
+                        Or: Sₙ = a(1 - rⁿ)/(1 - r) for r < 1
+                    </div>
+                    <p>a = first term, r = common ratio</p>
+                    <div class="example">
+                        <strong>Example:</strong> Sum of 2, 6, 18, 54, 162<br>
+                        a = 2, r = 3, n = 5<br>
+                        S₅ = 2(3⁵ - 1)/(3 - 1)<br>
+                        = 2(243 - 1)/2 = <strong>242</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const content = document.getElementById('content');
+        const tabs = document.querySelectorAll('.tab');
+        const cards = document.querySelectorAll('.trick-card');
+
+        // Tab functionality
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const category = tab.dataset.category;
+                filterCards(category);
+            });
+        });
+
+        function filterCards(category) {
+            cards.forEach((card, index) => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    // Re-trigger animation
+                    card.style.animation = 'none';
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 10);
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // If searching, show all categories
+            if (searchTerm) {
+                tabs.forEach(t => t.classList.remove('active'));
+                tabs[0].classList.add('active');
+            }
+        });
+
+        // Smooth scroll
+        content.style.scrollBehavior = 'smooth';
+
+        // Add intersection observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
